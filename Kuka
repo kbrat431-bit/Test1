@@ -1,0 +1,16 @@
+void Update()
+{
+    float moveX = Input.GetAxis("Horizontal"); // А-D пернелері
+    float moveY = Input.GetAxis("Vertical");   // W-S пернелері
+    float moveZ = 0;
+
+    // Жоғары және төмен ұшуды басқару
+    if (Input.GetKey(KeyCode.Space)) moveZ = 1f;  // Бос орын - жоғары
+    if (Input.GetKey(KeyCode.LeftShift)) moveZ = -1f; // Shift - төмен
+
+    // Қозғалыс векторын құру
+    Vector3 flyDirection = transform.forward * moveY + transform.right * moveX + transform.up * moveZ;
+    
+    // Кейіпкердің орнын жаңарту
+    transform.position += flyDirection * flySpeed * Time.deltaTime;
+}
